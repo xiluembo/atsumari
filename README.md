@@ -82,6 +82,18 @@ connections as appropriate, then restart Atsumari.
 
 Protocol tests are included in `gamerfychatreader_tests` and run through CTest.
 
+## TikFinity chat
+
+Run **TikFinity Desktop** on the same computer and connect it to your TikTok LIVE.
+In Atsumari's **Chat** tab, check **TikFinity**, save and run the overlay. Atsumari
+connects to the [Event API](https://tikfinity.zerody.one/tiktok/dapi) at
+`ws://127.0.0.1:21213/`. You can enable Twitch and Gamerfy alongside it.
+
+Unicode emojis use the selected profile font. Emotes, stickers and gift icons
+appear on the sphere when the event includes an HTTPS image URL. Images are
+rendered as static textures. Gift combos marked as ongoing are skipped until
+their final event. The account exclusion list also applies to TikFinity.
+
 ## Contributing:
 
 ### Translations:

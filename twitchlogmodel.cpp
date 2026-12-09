@@ -16,6 +16,7 @@ QString platformName(LogPlatform platform)
     switch (platform) {
     case LogPlatform::Twitch: return QStringLiteral("Twitch");
     case LogPlatform::Gamerfy: return QStringLiteral("Gamerfy");
+    case LogPlatform::TikFinity: return QStringLiteral("TikFinity");
     }
     return QString();
 }
@@ -40,6 +41,7 @@ QPixmap platformLogo(LogPlatform platform)
     switch (platform) {
     case LogPlatform::Twitch: return twitch;
     case LogPlatform::Gamerfy: return gamerfy;
+    case LogPlatform::TikFinity: return {};
     }
     return QPixmap();
 }

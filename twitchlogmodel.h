@@ -9,7 +9,7 @@
 #include <QList>
 #include <QStringList>
 
-enum class LogPlatform { Twitch, Gamerfy };
+enum class LogPlatform { Twitch, Gamerfy, TikFinity };
 
 class TwitchLogModel : public QAbstractTableModel {
     Q_OBJECT

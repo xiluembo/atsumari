@@ -351,7 +351,7 @@ SetupWidget::SetupWidget(QWidget *parent)
         ui->btnForceAuth->setEnabled(twitch);
     };
     updateChatPlatforms();
-    for (QCheckBox *checkbox : {ui->chkTwitchEnabled, ui->chkGamerfyEnabled}) {
+    for (QCheckBox *checkbox : {ui->chkTwitchEnabled, ui->chkGamerfyEnabled, ui->chkTikFinityEnabled}) {
         connect(checkbox, &QCheckBox::toggled, this, [this, updateChatPlatforms] {
             updateChatPlatforms();
             m_shouldSave = true;
@@ -703,6 +703,7 @@ void SetupWidget::loadSettings()
     const QStringList platforms = enabledChatPlatforms(settings);
     ui->chkTwitchEnabled->setChecked(platforms.contains("twitch"));
     ui->chkGamerfyEnabled->setChecked(platforms.contains("gamerfy"));
+    ui->chkTikFinityEnabled->setChecked(platforms.contains("tikfinity"));
     ui->edtGamerfyKey->setText(settings.value(CFG_GAMERFY_OVERLAY_KEY).toString());
     loadLogSettings();
 }
@@ -779,6 +780,8 @@ void SetupWidget::saveSettings()
         platforms.append("twitch");
     if (ui->chkGamerfyEnabled->isChecked())
         platforms.append("gamerfy");
+    if (ui->chkTikFinityEnabled->isChecked())
+        platforms.append("tikfinity");
     settings.setValue(CFG_CHAT_PLATFORMS, platforms);
     settings.remove(CFG_CHAT_PROVIDER);
     settings.setValue(CFG_GAMERFY_OVERLAY_KEY, ui->edtGamerfyKey->text().trimmed());

@@ -43,6 +43,7 @@ set(PROJECT_SOURCES
         platformicons.qrc
         twitchchatreader.h twitchchatreader.cpp
         gamerfychatreader.h gamerfychatreader.cpp
+        tikfinitychatreader.h tikfinitychatreader.cpp
         twitchauthflow.h twitchauthflow.cpp
         emotewriter.h emotewriter.cpp
         emojimapper.h emojimapper.cpp
@@ -167,3 +168,15 @@ target_link_libraries(twitchlogmodel_tests PRIVATE
     Qt${QT_VERSION_MAJOR}::Test)
 add_test(NAME twitchlogmodel_tests COMMAND twitchlogmodel_tests)
 set_tests_properties(twitchlogmodel_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+qt_add_executable(tikfinitychatreader_tests
+    tests/tikfinitychatreader_tests.cpp
+    tikfinitychatreader.cpp tikfinitychatreader.h
+    emojimapper.cpp emojimapper.h
+)
+target_link_libraries(tikfinitychatreader_tests PRIVATE
+    Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::Network
+    Qt${QT_VERSION_MAJOR}::WebSockets
+    Qt${QT_VERSION_MAJOR}::Test)
+add_test(NAME tikfinitychatreader_tests COMMAND tikfinitychatreader_tests)

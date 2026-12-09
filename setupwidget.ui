@@ -995,11 +995,17 @@ Edit the shader code below and click *Reload shaders* to preview changes.</strin
               </property>
              </widget>
             </item>
+            <item>
+             <widget class="QCheckBox" name="chkTikFinityEnabled">
+              <property name="text"><string>TikFinity</string></property>
+              <property name="toolTip"><string>Connect to TikFinity Desktop on this computer.</string></property>
+             </widget>
+            </item>
            </layout>
           </item>
           <item row="1" column="0"><widget class="QLabel" name="lblGamerfyKey"><property name="text"><string>Gamerfy overlay key:</string></property><property name="buddy"><cstring>edtGamerfyKey</cstring></property></widget></item>
           <item row="1" column="1"><widget class="QLineEdit" name="edtGamerfyKey"><property name="echoMode"><enum>QLineEdit::Password</enum></property><property name="placeholderText"><string>gfo_…</string></property></widget></item>
-          <item row="2" column="0" colspan="2"><widget class="QLabel" name="lblGamerfyHelp"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Gamerfy: copy your overlay key from Live → Overlays. Unicode emojis are supported. The key is saved in local settings; keep it private. The account exceptions below apply to either platform.</string></property></widget></item>
+          <item row="2" column="0" colspan="2"><widget class="QLabel" name="lblGamerfyHelp"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Gamerfy: copy your overlay key from Live → Overlays. Unicode emojis are supported. The key is saved in local settings; keep it private. The account exceptions below apply to all chat platforms.</string></property></widget></item>
          </layout>
         </widget>
        </item>

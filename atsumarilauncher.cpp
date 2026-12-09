@@ -38,6 +38,7 @@
 #include "materialtype.h"
 #include "twitchlogmodel.h"
 #include "gamerfychatreader.h"
+#include "tikfinitychatreader.h"
 #include "chatplatformsettings.h"
 
 
@@ -267,6 +268,29 @@ void AtsumariLauncher::launch()
             m_emw->saveEmoji(slug, emoji, font);
         });
         QTimer::singleShot(0, reader, &GamerfyChatReader::start);
+    }
+
+    if (platforms.contains("tikfinity")) {
+        auto *reader = new TikFinityChatReader(this);
+        connect(reader, &TikFinityChatReader::connected, this, [this] {
+            TwitchLogModel::instance()->setConnectionStartedAt(QDateTime::currentDateTime());
+            showDesktopNotification(tr("Success"), tr("Connected to TikFinity Desktop."));
+        });
+        connect(reader, &TikFinityChatReader::chatMessage, this, [](const QString &sender, const QString &text) {
+            TwitchLogModel::instance()->addEntry(LogPlatform::TikFinity, TwitchLogModel::Received,
+                                               "PRIVMSG", sender, text, "TikFinity", false, false);
+        });
+        connect(reader, &TikFinityChatReader::imageSent, m_emw, &EmoteWriter::saveEmoteFromUrl);
+        connect(reader, &TikFinityChatReader::emojiSent, m_emw, [this](const QString &slug, const QString &emoji) {
+            QSettings settings;
+            const int profile = settings.value(CFG_CURRENT_PROFILE, DEFAULT_CURRENT_PROFILE).toInt();
+            settings.beginReadArray(CFG_PROFILES);
+            settings.setArrayIndex(profile);
+            const QString font = settings.value(CFG_EMOJI_FONT, DEFAULT_EMOJI_FONT).toString();
+            settings.endArray();
+            m_emw->saveEmoji(slug, emoji, font);
+        });
+        QTimer::singleShot(0, reader, &TikFinityChatReader::start);
     }
 
     // Connect emote writer to add emotes to QML scene
