@@ -280,6 +280,14 @@ void AtsumariLauncher::launch()
             TwitchLogModel::instance()->addEntry(LogPlatform::TikFinity, TwitchLogModel::Received,
                                                "PRIVMSG", sender, text, "TikFinity", false, false);
         });
+        connect(reader, &TikFinityChatReader::viewerJoined, this, [](const QString &sender) {
+            TwitchLogModel::instance()->addEntry(LogPlatform::TikFinity, TwitchLogModel::Received,
+                                               "JOIN", sender, QString(), "TikFinity", false, false);
+        });
+        connect(reader, &TikFinityChatReader::viewerLeft, this, [](const QString &sender) {
+            TwitchLogModel::instance()->addEntry(LogPlatform::TikFinity, TwitchLogModel::Received,
+                                               "PART", sender, QString(), "TikFinity", false, false);
+        });
         connect(reader, &TikFinityChatReader::imageSent, m_emw, &EmoteWriter::saveEmoteFromUrl);
         connect(reader, &TikFinityChatReader::emojiSent, m_emw, [this](const QString &slug, const QString &emoji) {
             QSettings settings;

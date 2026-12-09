@@ -94,6 +94,11 @@ appear on the sphere when the event includes an HTTPS image URL. Images are
 rendered as static textures. Gift combos marked as ongoing are skipped until
 their final event. The account exclusion list also applies to TikFinity.
 
+When the Event API sends explicit viewer events, the log shows `member` or
+`join` as `JOIN` and `leave` as `PART`. The public Event API documentation
+does not list individual arrivals or departures. Viewer count updates do not
+identify who joined or left.
+
 ## Contributing:
 
 ### Translations:

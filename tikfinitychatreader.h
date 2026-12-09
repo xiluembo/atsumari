@@ -19,6 +19,8 @@ public:
 
 signals:
     void connected();
+    void viewerJoined(const QString &sender);
+    void viewerLeft(const QString &sender);
     void chatMessage(const QString &sender, const QString &text);
     void emojiSent(const QString &slug, const QString &emoji);
     void imageSent(const QString &id, const QString &url);

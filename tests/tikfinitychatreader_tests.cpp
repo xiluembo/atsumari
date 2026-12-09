@@ -51,6 +51,27 @@ private slots:
         QCOMPARE(images.at(0).at(1).toString(), QString("https://cdn.example/rose.png"));
     }
 
+    void logsExplicitViewerPresence()
+    {
+        QSettings().setValue(CFG_EXCLUDE_CHAT, QStringList{"excluded"});
+        TikFinityChatReader reader;
+        QSignalSpy joined(&reader, &TikFinityChatReader::viewerJoined);
+        QSignalSpy left(&reader, &TikFinityChatReader::viewerLeft);
+        QSignalSpy chat(&reader, &TikFinityChatReader::chatMessage);
+        reader.receiveMessage(R"([{"event":"member","data":{"uniqueId":"viewer","msgId":"1"}},
+            {"event":"join","data":{"uniqueId":"viewer","msgId":"1"}},
+            {"event":"member","data":{"uniqueId":"Excluded"}},
+            {"event":"roomUser","data":{"viewerCount":0}},
+            {"event":"leave","data":{"user":{"uniqueId":"viewer"},"msgId":"2"}},
+            {"event":"viewerLeave","data":{"uniqueId":"viewer","msgId":"2"}}])");
+
+        QCOMPARE(joined.size(), 1);
+        QCOMPARE(joined.at(0).at(0).toString(), QString("viewer"));
+        QCOMPARE(left.size(), 1);
+        QCOMPARE(left.at(0).at(0).toString(), QString("viewer"));
+        QCOMPARE(chat.size(), 0);
+    }
+
     void excludesAccountsAndIgnoresInvalidImageUrls()
     {
         QSettings().setValue(CFG_EXCLUDE_CHAT, QStringList{"viewer"});

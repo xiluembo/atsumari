@@ -90,8 +90,14 @@ void TikFinityChatReader::receiveMessage(const QString &message)
 
 void TikFinityChatReader::receiveEvent(const QJsonObject &frame)
 {
-    const QString event = frame.value("event").toString();
-    if (event != "chat" && event != "emote" && event != "sticker" && event != "gift")
+    QString event = frame.value("event").toString();
+    if (event == "member" || event == "viewerJoin")
+        event = QStringLiteral("join");
+    else if (event == "viewerLeave")
+        event = QStringLiteral("leave");
+
+    const bool presence = event == "join" || event == "leave";
+    if (!presence && event != "chat" && event != "emote" && event != "sticker" && event != "gift")
         return;
 
     const QJsonObject data = frame.value("data").toObject();
@@ -121,6 +127,16 @@ void TikFinityChatReader::receiveEvent(const QJsonObject &frame)
         m_seenOrder.enqueue(key);
         if (m_seenOrder.size() > 512)
             m_seen.remove(m_seenOrder.dequeue());
+    }
+
+    if (presence) {
+        if (sender.isEmpty())
+            return;
+        if (event == "join")
+            emit viewerJoined(sender);
+        else
+            emit viewerLeft(sender);
+        return;
     }
 
     if (event == "gift") {
