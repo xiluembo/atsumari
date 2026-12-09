@@ -170,7 +170,7 @@ add_test(NAME twitchlogmodel_tests COMMAND twitchlogmodel_tests)
 set_tests_properties(twitchlogmodel_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 qt_add_executable(tikfinitychatreader_tests
-    tests/tikfinitychatreader_tests.cpp
+    tests/tikfinitychatreader_tests.cpp tests/tikfinitychatreader_tests.h
     tikfinitychatreader.cpp tikfinitychatreader.h
     emojimapper.cpp emojimapper.h
 )
