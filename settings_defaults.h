@@ -80,13 +80,16 @@ inline QString defaultLogAutosaveDirectory()
     return QDir::current().absoluteFilePath(QStringLiteral("logs"));
 }
 
+#define LOG_TIKTOK_GIFT_COMMAND "GIFT (Tiktok)"
+#define TIKTOK_GIFT_SETTINGS_VERSION 5
+
 #define DEFAULT_LOG_COMMANDS (QStringList() << "001" << "002" << "003" << "004" << "353" << "366" << "372" << "375" << "376" \
-                                       << "CAP" << "CLEARCHAT" << "CLEARMSG" << "GLOBALUSERSTATE" << "JOIN" << "NICK" << "NOTICE" \
+                                       << "CAP" << "CLEARCHAT" << "CLEARMSG" << LOG_TIKTOK_GIFT_COMMAND << "GLOBALUSERSTATE" << "JOIN" << "NICK" << "NOTICE" \
                                        << "PART" << "PASS" << "PING" << "PONG" << "PRIVMSG" << "RECONNECT" << "ROOMSTATE" \
                                        << "USERNOTICE" << "USERSTATE")
 #define DEFAULT_LOG_HIDE_CMDS (QStringList() << "PING" << "PONG")
 
-#define CURRENT_SETTINGS_VERSION 4 // Global app settings version
+#define CURRENT_SETTINGS_VERSION 5 // Global app settings version
 #define TWITCH_AUTH_SETTINGS_VERSION 3 // Last settings version requiring new Twitch scopes
 
 #define CFG_PROFILES_VERSION "profiles/version"

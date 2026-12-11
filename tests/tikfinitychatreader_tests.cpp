@@ -36,15 +36,24 @@ void TikFinityChatReaderTests::giftsWaitForComboEnd()
 {
     TikFinityChatReader reader;
     QSignalSpy images(&reader, &TikFinityChatReader::imageSent);
+    QSignalSpy gifts(&reader, &TikFinityChatReader::giftReceived);
     reader.receiveMessage(R"({"event":"gift","data":{"msgId":"20","giftId":5655,"repeatEnd":false,
         "giftPictureUrl":"https://cdn.example/rose.png"}})");
     QCOMPARE(images.size(), 0);
+    QCOMPARE(gifts.size(), 0);
 
     reader.receiveMessage(R"({"event":"gift","data":{"msgId":"20","giftId":5655,"repeatEnd":true,
+        "uniqueId":"viewer","giftName":"Rose","repeatCount":3,
         "gift":{"giftImage":{"url":["https://cdn.example/rose.png"]}}}})");
+    QCOMPARE(gifts.size(), 1);
+    QCOMPARE(gifts.at(0), (QVariantList{QString("viewer"), QString("Rose"), 3}));
     QCOMPARE(images.size(), 1);
     QCOMPARE(images.at(0).at(0).toString(), QString("tikfinity-gift-5655"));
     QCOMPARE(images.at(0).at(1).toString(), QString("https://cdn.example/rose.png"));
+
+    reader.receiveMessage(R"({"event":"gift","data":{"msgId":"21","giftName":"Rose"}})");
+    QCOMPARE(gifts.size(), 2);
+    QCOMPARE(images.size(), 1);
 }
 
 void TikFinityChatReaderTests::logsExplicitViewerPresence()

@@ -140,7 +140,7 @@ void TikFinityChatReader::receiveEvent(const QJsonObject &frame)
     }
 
     if (event == "gift") {
-        receiveGift(data);
+        receiveGift(data, sender);
         return;
     }
 
@@ -187,7 +187,7 @@ void TikFinityChatReader::receiveEmote(const QJsonObject &entry)
                           emote.value("stickerImageUrl"), image.value("urlList"), image.value("url")}));
 }
 
-void TikFinityChatReader::receiveGift(const QJsonObject &data)
+void TikFinityChatReader::receiveGift(const QJsonObject &data, const QString &sender)
 {
     auto gift = data.value("gift").toObject();
     if (gift.isEmpty())
@@ -196,6 +196,15 @@ void TikFinityChatReader::receiveGift(const QJsonObject &data)
     QString id = idString(data.value("giftId"));
     if (id.isEmpty())
         id = idString(gift.value("id"));
+    QString name = data.value("giftName").toString();
+    if (name.isEmpty())
+        name = gift.value("name").toString(gift.value("giftName").toString());
+    if (name.isEmpty())
+        name = extended.value("name").toString();
+    if (name.isEmpty())
+        name = id.isEmpty() ? tr("Gift") : tr("Gift #%1").arg(id);
+    emit giftReceived(sender, name, qMax(1, data.value("repeatCount").toInt(1)));
+
     sendImage("gift", id, firstImage({data.value("giftPictureUrl"), gift.value("giftPictureUrl"),
                                       gift.value("imageUrl"), gift.value("pictureUrl"),
                                       gift.value("giftImage").toObject().value("url"),

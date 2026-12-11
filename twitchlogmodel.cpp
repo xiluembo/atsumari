@@ -63,6 +63,7 @@ TwitchLogModel::TwitchLogModel(QObject *parent)
 {
     QSettings settings;
     migrateLogColumns(settings);
+    migrateLogCommands(settings);
     loadColors();
 }
 
@@ -261,7 +262,8 @@ void TwitchLogModel::loadColors()
     settings.endGroup();
 
     // Defaults for common commands when no colors are configured
-    const QStringList defaultCmds{QStringLiteral("PRIVMSG"), QStringLiteral("JOIN"), QStringLiteral("PART")};
+    const QStringList defaultCmds{QStringLiteral("PRIVMSG"), QStringLiteral("JOIN"), QStringLiteral("PART"),
+                                  QStringLiteral(LOG_TIKTOK_GIFT_COMMAND)};
     for (const QString &cmd : defaultCmds) {
         if (!m_fgColors.contains(cmd) || !m_bgColors.contains(cmd)) {
             const auto colors = defaultCommandColors(cmd);

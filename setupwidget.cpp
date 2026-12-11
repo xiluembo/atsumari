@@ -1282,6 +1282,7 @@ void SetupWidget::removeFromExcludeList()
 void SetupWidget::loadLogSettings()
 {
     QSettings settings;
+    migrateLogCommands(settings);
     const QStringList cols = migrateLogColumns(settings);
 
     ui->chkPlatform->setChecked(cols.contains("Platform"));

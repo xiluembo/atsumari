@@ -19,6 +19,7 @@ public:
 
 signals:
     void connected();
+    void giftReceived(const QString &sender, const QString &name, int count);
     void viewerJoined(const QString &sender);
     void viewerLeft(const QString &sender);
     void chatMessage(const QString &sender, const QString &text);
@@ -31,7 +32,7 @@ private:
     void receiveMessage(const QString &message);
     void receiveEvent(const QJsonObject &frame);
     void receiveEmote(const QJsonObject &entry);
-    void receiveGift(const QJsonObject &data);
+    void receiveGift(const QJsonObject &data, const QString &sender);
     void sendImage(const QString &kind, const QString &id, const QString &url);
     void retry();
 

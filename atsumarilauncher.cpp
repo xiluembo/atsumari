@@ -280,6 +280,13 @@ void AtsumariLauncher::launch()
             TwitchLogModel::instance()->addEntry(LogPlatform::TikFinity, TwitchLogModel::Received,
                                                "PRIVMSG", sender, text, "TikFinity", false, false);
         });
+        connect(reader, &TikFinityChatReader::giftReceived, this,
+                [](const QString &sender, const QString &name, int count) {
+            const QString message = count > 1 ? QStringLiteral("%1 ×%2").arg(name).arg(count) : name;
+            TwitchLogModel::instance()->addEntry(LogPlatform::TikFinity, TwitchLogModel::Received,
+                                               QStringLiteral(LOG_TIKTOK_GIFT_COMMAND), sender, message,
+                                               QString(), false, false);
+        });
         connect(reader, &TikFinityChatReader::viewerJoined, this, [](const QString &sender) {
             TwitchLogModel::instance()->addEntry(LogPlatform::TikFinity, TwitchLogModel::Received,
                                                "JOIN", sender, QString(), "TikFinity", false, false);
