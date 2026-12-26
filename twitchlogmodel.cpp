@@ -38,10 +38,11 @@ QPixmap platformLogo(LogPlatform platform)
 {
     static const QPixmap twitch = normalizedPlatformLogo(QStringLiteral(":/platformicons/twitch.png"));
     static const QPixmap gamerfy = normalizedPlatformLogo(QStringLiteral(":/platformicons/gamerfy.png"));
+    static const QPixmap tikfinity = normalizedPlatformLogo(QStringLiteral(":/platformicons/tikfinity.png"));
     switch (platform) {
     case LogPlatform::Twitch: return twitch;
     case LogPlatform::Gamerfy: return gamerfy;
-    case LogPlatform::TikFinity: return {};
+    case LogPlatform::TikFinity: return tikfinity;
     }
     return QPixmap();
 }

@@ -2,5 +2,6 @@
     <qresource prefix="/">
         <file>platformicons/twitch.png</file>
         <file>platformicons/gamerfy.png</file>
+        <file>platformicons/tikfinity.png</file>
     </qresource>
 </RCC>
