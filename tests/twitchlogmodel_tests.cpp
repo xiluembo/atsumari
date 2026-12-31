@@ -5,6 +5,7 @@
 #include <QTemporaryDir>
 #include "../twitchlogmodel.h"
 #include "../logsettings.h"
+#include "../logcommandcolors.h"
 
 class TwitchLogModelTests : public QObject
 {
@@ -51,6 +52,26 @@ private slots:
         QCOMPARE(migrateLogColumns(settings).count("Platform"), 1);
         settings.setValue(CFG_LOG_COLUMNS, QStringList());
         QVERIFY(migrateLogColumns(settings).isEmpty());
+    }
+
+    void giftCommandMigration()
+    {
+        QSettings settings;
+        const QString command = QStringLiteral(LOG_TIKTOK_GIFT_COMMAND);
+        settings.setValue(CFG_VERSION, TIKTOK_GIFT_SETTINGS_VERSION - 1);
+        settings.setValue(CFG_LOG_HIDE_CMDS, QStringList{"PING", command});
+        migrateLogCommands(settings);
+        QCOMPARE(settings.value(CFG_LOG_HIDE_CMDS).toStringList(), QStringList{"PING"});
+        QVERIFY(DEFAULT_LOG_COMMANDS.contains(command));
+        const auto gift = defaultCommandColors(command);
+        const auto message = defaultCommandColors(QStringLiteral("PRIVMSG"));
+        QCOMPARE(gift.first, message.first);
+        QCOMPARE(gift.second, message.second);
+
+        settings.setValue(CFG_VERSION, CURRENT_SETTINGS_VERSION);
+        settings.setValue(CFG_LOG_HIDE_CMDS, QStringList{command});
+        migrateLogCommands(settings);
+        QCOMPARE(settings.value(CFG_LOG_HIDE_CMDS).toStringList(), QStringList{command});
     }
 
     void platformIconsAndExport()

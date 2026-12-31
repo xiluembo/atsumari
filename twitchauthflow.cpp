@@ -60,6 +60,7 @@ TwitchAuthFlow::TwitchAuthFlow(QObject *parent)
     }
 
     migrateLogColumns(settings);
+    migrateLogCommands(settings);
     settings.setValue(CFG_VERSION, CURRENT_SETTINGS_VERSION);
     settings.sync();
 

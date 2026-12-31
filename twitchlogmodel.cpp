@@ -16,6 +16,7 @@ QString platformName(LogPlatform platform)
     switch (platform) {
     case LogPlatform::Twitch: return QStringLiteral("Twitch");
     case LogPlatform::Gamerfy: return QStringLiteral("Gamerfy");
+    case LogPlatform::TikFinity: return QStringLiteral("TikFinity");
     }
     return QString();
 }
@@ -37,9 +38,11 @@ QPixmap platformLogo(LogPlatform platform)
 {
     static const QPixmap twitch = normalizedPlatformLogo(QStringLiteral(":/platformicons/twitch.png"));
     static const QPixmap gamerfy = normalizedPlatformLogo(QStringLiteral(":/platformicons/gamerfy.png"));
+    static const QPixmap tikfinity = normalizedPlatformLogo(QStringLiteral(":/platformicons/tikfinity.png"));
     switch (platform) {
     case LogPlatform::Twitch: return twitch;
     case LogPlatform::Gamerfy: return gamerfy;
+    case LogPlatform::TikFinity: return tikfinity;
     }
     return QPixmap();
 }
@@ -61,6 +64,7 @@ TwitchLogModel::TwitchLogModel(QObject *parent)
 {
     QSettings settings;
     migrateLogColumns(settings);
+    migrateLogCommands(settings);
     loadColors();
 }
 
@@ -259,7 +263,8 @@ void TwitchLogModel::loadColors()
     settings.endGroup();
 
     // Defaults for common commands when no colors are configured
-    const QStringList defaultCmds{QStringLiteral("PRIVMSG"), QStringLiteral("JOIN"), QStringLiteral("PART")};
+    const QStringList defaultCmds{QStringLiteral("PRIVMSG"), QStringLiteral("JOIN"), QStringLiteral("PART"),
+                                  QStringLiteral(LOG_TIKTOK_GIFT_COMMAND)};
     for (const QString &cmd : defaultCmds) {
         if (!m_fgColors.contains(cmd) || !m_bgColors.contains(cmd)) {
             const auto colors = defaultCommandColors(cmd);

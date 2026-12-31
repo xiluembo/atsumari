@@ -4,6 +4,16 @@
 #include <QSettings>
 #include "settings_defaults.h"
 
+inline void migrateLogCommands(QSettings &settings)
+{
+    if (settings.value(CFG_VERSION, 0).toInt() >= TIKTOK_GIFT_SETTINGS_VERSION)
+        return;
+
+    auto hidden = settings.value(CFG_LOG_HIDE_CMDS, DEFAULT_LOG_HIDE_CMDS).toStringList();
+    if (hidden.removeAll(QStringLiteral(LOG_TIKTOK_GIFT_COMMAND)))
+        settings.setValue(CFG_LOG_HIDE_CMDS, hidden);
+}
+
 inline QStringList migrateLogColumns(QSettings &settings)
 {
     QStringList columns = settings.value(CFG_LOG_COLUMNS, DEFAULT_LOG_COLUMNS).toStringList();
